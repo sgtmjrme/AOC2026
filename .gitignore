@@ -1,0 +1,10 @@
+# AoC puzzle inputs (AoC asks not to publish personal inputs)
+**/input.txt
+*.input
+*.data
+
+# Go binaries / test artifacts
+*.exe
+*.out
+*.test
+__pycache__/
