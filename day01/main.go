@@ -1,9 +1,12 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -19,12 +22,51 @@ func parse(filename string) ([]string, error) {
 	return strings.Split(trimmed, "\n"), nil
 }
 
+type freqEntry struct {
+	val   int
+	count int
+}
+
+func solve(lines []string, highest bool) int {
+	counts := make(map[int]int)
+	for _, line := range lines {
+		v, err := strconv.Atoi(strings.TrimSpace(line))
+		if err != nil {
+			continue
+		}
+		counts[v]++
+	}
+
+	entries := make([]freqEntry, 0, len(counts))
+	for v, c := range counts {
+		entries = append(entries, freqEntry{val: v, count: c})
+	}
+
+	slices.SortFunc(entries, func(a, b freqEntry) int {
+		if highest {
+			if c := cmp.Compare(b.count, a.count); c != 0 {
+				return c
+			}
+		} else {
+			if c := cmp.Compare(a.count, b.count); c != 0 {
+				return c
+			}
+		}
+		return cmp.Compare(a.val, b.val)
+	})
+
+	if len(entries) < 3 {
+		return 0
+	}
+	return entries[0].val * entries[1].val * entries[2].val
+}
+
 func p1(lines []string) int {
-	return 0
+	return solve(lines, true)
 }
 
 func p2(lines []string) int {
-	return 0
+	return solve(lines, false)
 }
 
 func main() {
