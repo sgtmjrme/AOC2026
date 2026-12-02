@@ -3,6 +3,7 @@
 *.input
 *.data
 **/samples.txt
+**/sample.txt
 
 # Go binaries / test artifacts
 *.exe
