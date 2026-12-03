@@ -4,6 +4,7 @@
 *.data
 **/samples.txt
 **/sample.txt
+AGENTS.md
 
 # Go binaries / test artifacts
 *.exe
