@@ -19,16 +19,6 @@ func parse(filename string) ([]string, error) {
 	return strings.Split(trimmed, "\n"), nil
 }
 
-// isHash checks whether (r, c) is within the grid bounds and contains '#'.
-// In Go, indexing a string (lines[r][c]) returns a byte (uint8), not a string
-// or rune. That's O(1) and safe here because our input is ASCII ('.' and '#').
-func isHash(lines []string, r, c int) bool {
-	if r < 0 || r >= len(lines) || c < 0 || c >= len(lines[r]) {
-		return false
-	}
-	return lines[r][c] == '#'
-}
-
 // isSquare assumes (r1, c1) and (r2, c2) are the top two corners of a square
 // (with c2 > c1 and r2 >= r1) and checks whether the bottom two corners exist.
 func isSquare(r1, c1, r2, c2 int, lines []string) bool {
@@ -43,7 +33,9 @@ func isSquare(r1, c1, r2, c2 int, lines []string) bool {
 		return false // Falls off the left side
 	}
 
-	return isHash(lines, r1+distCol, c1-distRow) && isHash(lines, r2+distCol, c2-distRow)
+	// Indexing a string (lines[r][c]) returns a byte (uint8) in O(1),
+	// which is safe here because our input is ASCII ('.' and '#').
+	return lines[r1+distCol][c1-distRow] == '#' && lines[r2+distCol][c2-distRow] == '#'
 }
 
 // countSquares counts all valid squares in the grid.
