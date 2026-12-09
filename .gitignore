@@ -5,6 +5,7 @@
 **/samples.txt
 **/sample.txt
 AGENTS.md
+day07/
 
 # Go binaries / test artifacts
 *.exe
